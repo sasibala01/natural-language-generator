@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NLG Generator</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;text-align:center}
+.box{width:450px;margin:50px auto;background:white;padding:25px;border-radius:10px}
+input,select{width:90%;padding:10px;margin:8px} button{padding:10px 20px}
+p{background:#eef;padding:15px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Natural Language Generator ✨</h2>
+<form method="POST">
+{% csrf_token %}
+<input name="name" placeholder="Enter Your Name" required>
+<input name="topic" placeholder="Enter Topic ex: AI" required>
+<select name="mood">
+<option value="interesting">Interesting</option>
+<option value="fun">Fun</option>
+<option value="useful">Useful</option>
+</select>
+<button type="submit">Generate Sentence</button>
+</form>
+{% if result %}
+<p>{{ result }}</p>
+{% endif %}
+</div>
+</body>
+</html>
